@@ -2,16 +2,17 @@
 // Lê o arquivo e guarda cada linha dentro de um array 
 $linhas = file("12Operacao.txt", FILE_IGNORE_NEW_LINES);
 
+// define o fosu horario e o valor das variaveis de data
 date_default_timezone_set('America/Sao_Paulo');
 $dataAtual = date('d/m/Y');
 $hojeObj = new DateTime('today'); 
 
-$erros = [];
-
+// essa parte organniza o formado da data para o codigo fazar a comparação 
 function dataVencida($dataTexto, $hojeObj) {
     $dataTexto = trim($dataTexto);
     $dataObj = DateTime::createFromFormat('Y-m-d', $dataTexto);
     
+    // aqui o codigo ira fazer a conta para ver se ja passou da validade ou não
     if ($dataObj) {
         $dataObj->setTime(0, 0, 0);
         return $dataObj < $hojeObj; 
@@ -38,8 +39,8 @@ function dataVencida($dataTexto, $hojeObj) {
     <th style="background-color:#ff6666">Motivo da entrada</th>
   </tr>
 
-  <?php foreach ($linhas as $numeroLinha => $linha): 
-    // Separa a linha em partes usando " | "
+  <?php foreach ($linhas as $numeroLinha => $linha) {
+    // Separa a linha em usando " | "
     $partes = array_map('trim', explode(" | ", $linha));
     $linhaExibicao = $numeroLinha + 1;
 
@@ -48,7 +49,6 @@ function dataVencida($dataTexto, $hojeObj) {
       $corNome = '#0000ff';
     } else {
       $corNome = '#ff0000';
-      $erros[] = "Linha {$linhaExibicao}: Nome divergente ('{$partes[0]}' diferente de '{$partes[7]}').";
     }
 
     // 2. Valida o ID 
@@ -56,13 +56,11 @@ function dataVencida($dataTexto, $hojeObj) {
       $corId = '#0000ff';
     } else {
       $corId = '#ff0000';
-      $erros[] = "Linha {$linhaExibicao}: ID divergente ('{$partes[1]}' diferente de '{$partes[6]}').";
     }
 
     // 3. Valida Data de Validade passaporte
     if (dataVencida($partes[4], $hojeObj)) {
       $corValidade1 = '#ff0000';
-      $erros[] = "Linha {$linhaExibicao} ({$partes[0]}): Data de Validade do passaporte vencida ({$partes[4]}).";
     } else {
       $corValidade1 = '#0000ff';
     }
@@ -70,7 +68,6 @@ function dataVencida($dataTexto, $hojeObj) {
     // 4. Valida Data de Validade Passe de entrada 
     if (dataVencida($partes[8], $hojeObj)) {
       $corValidade2 = '#ff0000';
-      $erros[] = "Linha {$linhaExibicao} ({$partes[0]}): Data de Validade do passe de entrada vencida ({$partes[8]}).";
     } else {
       $corValidade2 = '#0000ff';
     }
@@ -88,5 +85,5 @@ function dataVencida($dataTexto, $hojeObj) {
       <td style="color: <?= $corValidade2 ?>"><?= $partes[8] ?></td>
       <td style="color:#000000"><?= $partes[9] ?></td>
     </tr>
-  <?php endforeach; ?>
+  <?php } ?>
 </table>

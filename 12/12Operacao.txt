@@ -1,3 +1,6 @@
 Thiago Ryan | 1234-4567 | vu | 2009-12-23 | 2028-05-09 |  | 1234-4567 | Thiago Ryan | 2028-05-09 | fugindo do pedro
 Thiago Ryan | 8563-9465 | rb | 2009-12-28 | 2026-05-12 |  | 1234-4567 | Jorge silva | 2026-05-12 | fugindo do pedro
 gabriel | 9874-5612 | ad | 2026-11-20 | 2026-11-30 |  | 9874-5612 | gabriel | 2026-11-18 | fugindo do pedro
+Karlos sql | B00B-6969 | cx | 2009-12-14 | 2013-06-05 |  | TI1T-S696 | Victor | 2029-06-27 | eu quero
+Pedro Santos | 1238-7896 | sk | 2029-10-05 | 2026-11-24 |  | 1238-7895 | Pedro Santos | 2026-11-16 | eu quero
+Karlos sql | 1234-5678 | ml | 2026-11-13 | 2026-11-17 |  | TI1T-S696 | Victor | 2026-11-09 | eu quero
