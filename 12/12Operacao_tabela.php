@@ -87,3 +87,7 @@ function dataVencida($dataTexto, $hojeObj) {
     </tr>
   <?php } ?>
 </table>
+
+<a href="12Operacao_fronteira.html">
+  <button>Voltar</button>
+</a>

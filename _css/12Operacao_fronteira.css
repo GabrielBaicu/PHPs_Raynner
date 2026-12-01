@@ -2,6 +2,11 @@ fieldset {
     border: 5px black double;
     background-color: darkgray;
     display: flex;
+    flex-direction: column;
+}
+
+form {
+    display: flex;
     flex-direction: row;
 }
 

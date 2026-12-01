@@ -30,3 +30,23 @@ if ($nota >= 6) {
 ?>
 <hr>
 
+<?php
+
+for ($i = 1; $i <= 5; $i++) {
+    echo "Número: $i <br>";
+}
+
+?>
+<hr>
+
+<?php
+
+$i = 1;
+
+while ($i <= 5) {
+    echo "Número: $i <br>";
+    $i++;
+}
+
+?>
+<hr>
