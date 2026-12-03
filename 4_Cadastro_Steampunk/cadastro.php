@@ -13,9 +13,9 @@ $escolaridade = $_POST['escolaridade'];
 
 $linha = date('d/m/Y H:i:s') . " | " . $nome . " | " . $email . " | " . $telefone . " | " . $nascimento . " | " . $cpf . " | " . $endereco . " | " . $cidade . " | " . $estado . " | " . $deficiencia . " | " . $escolaridade . PHP_EOL;
 
-file_put_contents("4cadastros.txt", $linha, FILE_APPEND);
+file_put_contents("cadastros.txt", $linha, FILE_APPEND);
 
-header("Location: 4cadatro.html");
+header("Location: cadatro.html");
 
 exit;
 ?>
